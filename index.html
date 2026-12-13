@@ -31,8 +31,9 @@ nav a{text-decoration:none;color:var(--muted);font-size:15px}
 nav a:hover{color:var(--text)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;font:500 16px/1 "Onest",sans-serif;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:4px;cursor:pointer;transition:background .15s}
-.btn:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;font:500 16px/1 "Onest",sans-serif;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:4px;cursor:pointer;transition:background .15s,border-color .15s,transform .2s ease,box-shadow .2s ease}
+.btn:hover{background:var(--accent-h);border-color:var(--accent-h);transform:scale(1.05);box-shadow:0 0 24px rgba(255,255,255,.28)}
+.btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--text);background:transparent}
 .btn.sm{height:40px;padding:0 16px;font-size:15px}
@@ -162,7 +163,7 @@ input[aria-invalid="true"]+.err{display:block}
   .cell{aspect-ratio:auto}
   .hero{border-bottom:1px solid var(--line)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover,.btn:active{transform:none}}
 </style>
 </head>
 <body>
