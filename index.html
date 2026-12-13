@@ -125,6 +125,11 @@ input[aria-invalid="true"]+.err{display:block}
 .ok strong{display:block;font-size:20px;margin-bottom:8px}
 .small{font-size:13px;color:var(--muted)}
 
+.callbox{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.phone{font-size:32px;line-height:40px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.phone:hover{color:var(--accent)}
+@media (min-width:768px){.phone{font-size:40px;line-height:48px}}
+
 /* footer */
 .foot{padding:48px 0 32px}
 .fgrid{display:grid;gap:32px}
@@ -293,26 +298,13 @@ input[aria-invalid="true"]+.err{display:block}
   <section id="book">
     <div class="wrap bookgrid">
       <div>
-        <h2>Запис на стрижку</h2>
-        <p class="sub">Залиште ім'я та телефон. Адміністратор зателефонує протягом 15 хвилин і підбере зручний час.</p>
+        <h2>Зв'язатися з нами</h2>
+        <p class="sub">Зателефонуйте, і адміністратор підбере зручний час для стрижки. Приймаємо дзвінки щодня з 10:00 до 21:00.</p>
       </div>
-      <div>
-        <form id="form" novalidate>
-          <div>
-            <label for="name">Ім'я</label>
-            <input id="name" name="name" type="text" autocomplete="given-name" required placeholder="Як до вас звертатися">
-            <p class="err">Вкажіть ім'я</p>
-          </div>
-          <div>
-            <label for="phone">Телефон</label>
-            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+380 (__) ___ __ __">
-            <p class="err">Введіть номер повністю: +380 і 9 цифр</p>
-          </div>
-          <p class="err" id="fail" role="alert">Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.</p>
-          <button class="btn" type="submit">Записатися</button>
-          <p class="small">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних для зв'язку з вами.</p>
-        </form>
-        <div class="ok" id="ok" role="status" tabindex="-1"><strong>Дякуємо!</strong>Ми зателефонуємо протягом 15 хвилин.</div>
+      <div class="callbox">
+        <!-- ЗАМІНИТИ: номер телефону -->
+        <a class="phone" href="tel:+380480000000">+38 (048) 000 00 00</a>
+        <a class="btn" href="tel:+380480000000">Зателефонувати</a>
       </div>
     </div>
   </section>
@@ -325,7 +317,7 @@ input[aria-invalid="true"]+.err{display:block}
         <a class="logo" href="#top"><i aria-hidden="true"></i>Червоний поріг</a>
         <p class="small" style="margin-top:16px;max-width:280px">Чоловічі стрижки та догляд за бородою в центрі Одеси.</p>
       </div>
-      <div><h4>Телефон</h4><a href="tel:+380000000000">+38 (000) 000 00 00</a></div> <!-- ЗАМІНИТИ: телефон -->
+      <div><h4>Телефон</h4><a href="tel:+380480000000">+38 (048) 000 00 00</a></div> <!-- ЗАМІНИТИ: телефон -->
       <div><h4>Адреса і години</h4><p>Вул. Дерибасівська, 00</p><p>Щодня 10:00–21:00</p></div>
       <div><h4>Ми в мережі</h4><p><a href="#" rel="noopener">Instagram</a></p><p><a href="#" rel="noopener">Telegram</a></p></div> <!-- ЗАМІНИТИ: посилання -->
     </div>
@@ -333,54 +325,6 @@ input[aria-invalid="true"]+.err{display:block}
   </div>
 </footer>
 
-<script>
-(function(){
-  var form=document.getElementById('form'),name=document.getElementById('name'),phone=document.getElementById('phone'),ok=document.getElementById('ok');
-  function digits(v){return v.replace(/\D/g,'')}
-  function mask(){
-    var d=digits(phone.value);
-    if(d.indexOf('380')===0)d=d.slice(3);else if(d.charAt(0)==='0')d=d.slice(1);
-    d=d.slice(0,9);
-    var o='+380';
-    if(d.length)o+=' ('+d.slice(0,2);
-    if(d.length>=2)o+=') '+d.slice(2,5);
-    if(d.length>=5)o+=' '+d.slice(5,7);
-    if(d.length>=7)o+=' '+d.slice(7,9);
-    phone.value=d.length?o:'';
-  }
-  phone.addEventListener('input',mask);
-  phone.addEventListener('focus',function(){if(!phone.value)phone.value='+380 ('});
-  phone.addEventListener('blur',function(){if(digits(phone.value).length<=3)phone.value=''});
-  function bad(el,state){el.setAttribute('aria-invalid',state?'true':'false')}
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var nOk=name.value.trim().length>=2,pOk=digits(phone.value).length===12;
-    bad(name,!nOk);bad(phone,!pOk);
-    if(!nOk){name.focus();return}
-    if(!pOk){phone.focus();return}
-    var btn=form.querySelector('button'),fail=document.getElementById('fail');
-    btn.disabled=true;btn.textContent='Надсилаємо...';fail.style.display='none';
-    // Заявки йдуть на пошту через FormSubmit. При першій відправці на пошту прийде лист з підтвердженням, його треба активувати.
-    fetch('https://formsubmit.co/ajax/ffewfewf02@gmail.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({
-        _subject:'Нова заявка з сайту «Червоний поріг»',
-        _template:'table',
-        _captcha:'false',
-        _honey:'',
-        'Ім\'я':name.value.trim(),
-        'Телефон':phone.value
-      })
-    }).then(function(r){
-      if(!r.ok)throw new Error('send');
-      form.style.display='none';ok.style.display='block';ok.focus();
-    }).catch(function(){
-      fail.style.display='block';
-      btn.disabled=false;btn.textContent='Записатися';
-    });
-  });
-})();
-</script>
+
 </body>
 </html>
